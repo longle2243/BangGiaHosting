@@ -27,6 +27,200 @@
     <link href="assets/css/customv2.css?v=1768549914" rel="stylesheet">
     <link href="components/fancybox.css" rel="stylesheet">
     <style>
+        :root {
+            --brand-primary: #00603b;
+            --brand-primary-hover: #004b2e;
+            --brand-primary-light: #edf7f2;
+            --brand-secondary: #1e88c8;
+            --brand-secondary-hover: #156ea3;
+            --text-primary: #17212b;
+            --text-secondary: #647184;
+            --text-muted: #8a94a3;
+            --page-bg: #f6f8fa;
+            --card-bg: #ffffff;
+            --border-color: #dde5ed;
+            --border-soft: #edf1f5;
+            --shadow-sm: 0 6px 18px rgba(23, 33, 43, 0.06);
+            --shadow-md: 0 14px 34px rgba(23, 33, 43, 0.11);
+            --shadow-modal: 0 24px 70px rgba(23, 33, 43, 0.24);
+            --radius-card: 16px;
+            --radius-control: 12px;
+            --space-section: 56px;
+            --container-width: 1280px;
+            --transition-fast: 200ms;
+            --transition-medium: 280ms;
+            --font-ui: "Roboto", "Open Sans", Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            color: var(--text-primary);
+            font-family: var(--font-ui);
+        }
+
+        body.modal-open {
+            overflow: hidden;
+        }
+
+        :focus-visible {
+            outline: 3px solid rgba(30, 136, 200, 0.35);
+            outline-offset: 3px;
+        }
+
+        .nina-container {
+            max-width: var(--container-width) !important;
+        }
+
+        #nina-hosting-page {
+            background: transparent;
+        }
+
+        .bgHostWeb {
+            background-image:
+                url("https://nasani.vn/assets/imgs/bg_banggia_head.png"),
+                url("https://nasani.vn/assets/imgs/bg_banggia_foot.jpg");
+            background-repeat: no-repeat, no-repeat;
+            background-position: 50% 0, 50% 100%;
+            background-size: auto, auto;
+        }
+
+        .nina-title {
+            max-width: 760px;
+            margin: 0 auto;
+            animation: hosting-hero-enter 460ms ease-out both;
+        }
+
+        @keyframes hosting-hero-enter {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .nina-title .sloganHome {
+            margin-bottom: 10px;
+            color: var(--text-secondary);
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .nina-title .titleHome {
+            color: var(--brand-primary) !important;
+            font-size: clamp(30px, 4vw, 46px) !important;
+            line-height: 1.12 !important;
+            letter-spacing: -0.02em;
+        }
+
+        .nina-title .txtHome {
+            max-width: 680px;
+            margin: 16px auto 0;
+            color: var(--text-secondary);
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        .hosting-benefit-strip {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            max-width: 820px;
+            margin: 28px auto 0;
+            border: 1px solid var(--border-soft);
+            border-radius: var(--radius-control);
+            background: rgba(255, 255, 255, 0.88);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .hosting-benefit-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            min-height: 66px;
+            padding: 12px 18px;
+            color: var(--text-primary);
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .hosting-benefit-item + .hosting-benefit-item {
+            border-left: 1px solid var(--border-soft);
+        }
+
+        .hosting-benefit-item i {
+            color: var(--brand-primary);
+            font-size: 22px;
+        }
+
+        .nina-tabs-host {
+            margin-top: 34px !important;
+            margin-bottom: 24px !important;
+        }
+
+        .nina-tabs-host .nav-list {
+            padding: 5px;
+            border: 1px solid var(--border-color);
+            border-radius: 999px;
+            background: var(--card-bg);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .nina-tabs-host .nav-list > div {
+            gap: 4px;
+        }
+
+        .nav-list-item {
+            min-height: 44px;
+            border: 0;
+            border-radius: 999px;
+            background: transparent;
+            color: var(--text-secondary);
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 44px;
+            transition: color var(--transition-fast), background var(--transition-fast), box-shadow var(--transition-fast);
+        }
+
+        .nav-list-item:hover {
+            color: var(--brand-primary);
+        }
+
+        .nav-list-item.active {
+            background: var(--brand-primary);
+            color: #ffffff;
+            box-shadow: 0 5px 14px rgba(0, 96, 59, 0.18);
+        }
+
+        .tabs-content {
+            transition: opacity var(--transition-medium), transform var(--transition-medium);
+        }
+
+        .tabs-content.hidden {
+            display: none;
+        }
+
+        .tabs-content:not(.hidden) {
+            animation: hosting-tab-enter var(--transition-medium) ease-out;
+        }
+
+        @keyframes hosting-tab-enter {
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
         .hosting-swiper .swiper-container {
             overflow: visible !important;
         }
@@ -34,14 +228,22 @@
         .hosting-swiper .swiper-wrapper {
             display: grid !important;
             grid-template-columns: repeat(3, minmax(280px, 1fr)) !important;
-            gap: 24px !important;
+            align-items: stretch;
+            gap: 20px !important;
             transform: none !important;
             margin: 0 !important;
         }
 
-        @media (max-width: 1100px) {
+        @media (max-width: 1199px) {
             .hosting-swiper .swiper-wrapper {
-                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)) !important;
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .hosting-swiper .swiper-wrapper {
+                grid-template-columns: minmax(0, 1fr) !important;
+                gap: 16px !important;
             }
         }
 
@@ -50,6 +252,7 @@
             margin: 0 !important;
             position: static !important;
             transform: none !important;
+            height: 100%;
         }
 
         .hosting-swiper .swiper-button-prev,
@@ -57,64 +260,326 @@
             display: none !important;
         }
 
-        .hosting-bonus {
-            cursor: pointer;
+        .nina-col-hosting {
+            height: 100%;
         }
 
-        /* Modal */
+        .nina-item-hosting {
+            display: flex;
+            height: 100%;
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-card);
+            background: var(--card-bg);
+            box-shadow: var(--shadow-sm);
+            transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+        }
+
+        .nina-item-hosting:hover {
+            transform: translateY(-5px);
+            border-color: rgba(0, 96, 59, 0.32);
+            box-shadow: var(--shadow-md);
+        }
+
+        .nina-header-hosting {
+            min-height: 244px;
+            border-bottom: 1px solid var(--border-soft);
+            background: #ffffff;
+        }
+
+        .nina-header-hosting::before,
+        .nina-header-hosting::after,
+        .nina-title-hosting::before,
+        .nina-title-hosting::after {
+            display: none !important;
+        }
+
+        .nina-title-hosting {
+            margin: 0;
+            display: block;
+            height: auto;
+            padding: 20px 20px 0;
+        }
+
+        #nina-hosting-page .nina-title-hosting {
+            display: block;
+            width: 100%;
+            height: auto;
+            min-height: 0;
+            box-sizing: border-box;
+            padding: 20px 0 0;
+        }
+
+        #nina-hosting-page .nina-title-hosting .wrap {
+            display: flex;
+            width: 130px;
+            height: 130px;
+            margin: 0 auto;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 2px;
+            border: 6px solid #ffb065;
+            border-radius: 50%;
+            background: #ffb065;
+            color: var(--text-primary);
+            padding: 0;
+            overflow: hidden;
+        }
+
+        #nina-hosting-page .nina-title-hosting .wrap::before {
+            content: "";
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            width: calc(100% - 12px);
+            height: calc(100% - 12px);
+            transform: translateX(-50%);
+            border-radius: 50%;
+            background: linear-gradient(180deg, #ffead5 66.92%, rgba(255, 234, 213, 0) 100%);
+            z-index: 1;
+        }
+
+        .nina-title-hosting p,
+        .nina-title-hosting h3 {
+            margin: 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .nina-title-hosting h3 {
+            color: var(--text-primary);
+            font-size: 27px;
+            font-weight: 800;
+        }
+
+        .nina-title-hosting p {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .nina-price-hosting {
+            padding-top: 12px !important;
+        }
+
+        .nina-text-price1,
+        .nina-text-price3 {
+            color: var(--text-secondary);
+        }
+
+        .nina-text-price2 {
+            color: #bd1042;
+            font-size: clamp(30px, 3vw, 36px);
+            font-weight: 800;
+            line-height: 1.15;
+        }
+
+        #nina-hosting-page .nina-item-hosting-home .hosting-bonus {
+            position: absolute;
+            left: 30px;
+            top: 0;
+            width: 50px;
+            height: 170px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 5px 8px;
+            overflow: visible;
+            border-radius: 0 0 50px 50px;
+            background: #ffbbbc;
+            cursor: pointer;
+            z-index: 5;
+        }
+
+        #nina-hosting-page .nina-item-hosting-home .hosting-bonus .hosting-ribbon-text {
+            display: block;
+            height: 118px;
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+            white-space: nowrap;
+            color: #222222;
+            font-size: 12px;
+            line-height: 16px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        #nina-hosting-page .nina-item-hosting-home .hosting-bonus .ringRing {
+            width: 37px;
+            height: 37px;
+            object-fit: contain;
+        }
+
+        .nina-body-hosting {
+            display: flex;
+            flex: 1;
+            flex-direction: column;
+        }
+
+        .nina-body-hosting ul {
+            flex: 1;
+        }
+
+        .nina-body-hosting li {
+            border-bottom: 1px solid var(--border-soft) !important;
+        }
+
+        .nina-body-hosting li:last-child {
+            border-bottom: 0 !important;
+        }
+
+        .nina-info-hosting {
+            color: var(--text-secondary);
+        }
+
+        .nina-info-parameter {
+            color: var(--text-primary);
+            font-weight: 700;
+        }
+
+        .nina-readmore {
+            margin-top: 20px !important;
+        }
+
+        .nina-readmore a {
+            width: 78%;
+            max-width: 250px;
+            min-height: 48px;
+            overflow: hidden;
+            border: 0;
+            border-radius: var(--radius-control);
+            background: linear-gradient(90deg, #fc9e21 0%, #d42225 100%);
+            color: #222222;
+            box-shadow: none;
+        }
+
+        #nina-hosting-page .nina-readmore a::before {
+            background: linear-gradient(90deg, #fc9e21 0%, #d42225 100%);
+        }
+
+        #nina-hosting-page .nina-readmore a span {
+            display: flex;
+            width: calc(100% - 2px);
+            min-height: 46px;
+            align-items: center;
+            justify-content: center;
+            margin: 1px;
+            border-radius: 999px;
+            background: #ffffff;
+            color: #222222;
+            font-weight: 600;
+        }
+
+        #nina-hosting-page .nina-readmore a:hover span {
+            background: linear-gradient(90deg, #fc9e21 0%, #d42225 100%);
+            color: #ffffff;
+        }
+
+        .nina-readmore a:active {
+            transform: translateY(1px);
+        }
+
+        .nina-readmore a span {
+            color: #ffffff;
+            font-weight: 800;
+        }
+
+        .hosting-card-enter {
+            animation: hosting-card-enter 420ms ease-out both;
+        }
+
+        @keyframes hosting-card-enter {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Bonus modal */
         .modal-overlay {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.5);
+            inset: 0;
+            display: none;
+            background: rgba(12, 24, 34, 0.58);
+            backdrop-filter: blur(3px);
             z-index: 1000;
+            opacity: 0;
+            transition: opacity var(--transition-medium);
+        }
+
+        .modal-overlay.is-open {
+            opacity: 1;
         }
 
         .modal-content {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             overflow-y: auto;
-            padding: 20px;
+            padding: 24px;
+        }
+
+        .modal-content .pack {
+            width: min(700px, 100%);
+            max-height: calc(100vh - 48px);
+            margin: auto;
+            overflow-y: auto;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 18px;
+            background: var(--card-bg);
+            box-shadow: var(--shadow-modal);
+            opacity: 0;
+            transform: scale(0.96) translateY(8px);
+            transition: opacity var(--transition-medium), transform var(--transition-medium);
+        }
+
+        .modal-overlay.is-open .pack {
+            opacity: 1;
+            transform: scale(1) translateY(0);
         }
 
         .modal-close {
             position: absolute;
-            top: 10px;
-            right: 15px;
-            font-size: 28px;
-            font-weight: bold;
-            color: #aaa;
+            top: 0;
+            right: 12px;
+            width: 40px;
+            height: 40px;
+            border: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.96);
+            color: var(--text-secondary);
             cursor: pointer;
+            font-size: 26px;
+            line-height: 40px;
+            z-index: 2;
         }
 
         .modal-close:hover {
-            color: #000;
+            color: var(--text-primary);
         }
 
-        /* Pack modal */
         .pack {
-            max-width: 700px;
-            margin: auto;
-            background: #fff;
-            border-radius: 12px;
-            overflow: hidden;
-            font-family: Arial, sans-serif;
+            font-family: var(--font-ui);
         }
 
         .pack .header {
-            background: #1e88c8;
+            background: var(--brand-primary);
             color: #fff;
             text-align: center;
-            padding: 20px 10px 40px;
+            padding: 28px 20px 32px 130px;
             position: relative;
         }
 
         .pack .header h2 {
+            padding-right: 44px;
             font-size: 22px;
             font-weight: bold;
             margin: 0;
@@ -128,14 +593,14 @@
             width: 90px;
             height: 90px;
             border-radius: 50%;
-            color: #1e88c8;
+            color: var(--brand-primary);
             display: flex;
             align-items: center;
             justify-content: center;
             flex-direction: column;
             font-size: 14px;
             font-weight: bold;
-            border: 6px solid #1e88c8;
+            border: 6px solid var(--brand-primary);
         }
 
         .pack .header h3 i {
@@ -144,10 +609,10 @@
         }
 
         .container-pack .price {
-            background: #e9e9e9;
-            padding: 12px 15px;
+            background: var(--brand-primary-light);
+            padding: 14px 18px;
             font-weight: bold;
-            color: #1e88c8;
+            color: var(--brand-primary);
             font-size: 16px;
         }
 
@@ -160,20 +625,21 @@
         .features-list li {
             display: flex;
             gap: 10px;
-            padding: 12px 15px;
+            padding: 12px 18px;
             align-items: flex-start;
+            border-bottom: 1px solid var(--border-soft);
         }
 
         .features-list li:nth-child(odd) {
-            background: #f3eaea;
+            background: #ffffff;
         }
 
         .features-list li:nth-child(even) {
-            background: #dfe7ec;
+            background: #fafcfd;
         }
 
         .features-list .icon {
-            background: #1e88c8;
+            background: var(--brand-primary);
             color: #fff;
             border-radius: 50%;
             width: 22px;
@@ -191,7 +657,7 @@
         }
 
         .features-list .notes {
-            color: #1e88c8;
+            color: var(--brand-primary);
             font-style: italic;
             margin-top: 5px;
         }
@@ -207,17 +673,150 @@
 
         .signup-btn {
             display: inline-block;
-            background: #1e88c8;
+            min-height: 48px;
+            background: var(--brand-primary);
             color: #fff;
             padding: 12px 20px;
-            border-radius: 6px;
+            border-radius: var(--radius-control);
             text-decoration: none;
             font-weight: bold;
-            transition: 0.3s;
+            transition: background var(--transition-fast);
         }
 
         .signup-btn:hover {
-            background: #156ea3;
+            background: var(--brand-primary-hover);
+        }
+
+        #nina-footer {
+            padding-bottom: 0 !important;
+        }
+
+        .nina-footer-bottom {
+            background: var(--brand-primary) !important;
+        }
+
+        .back-to-top {
+            position: fixed;
+            right: 18px;
+            bottom: 18px;
+            width: 44px;
+            height: 44px;
+            border: 0;
+            border-radius: 50%;
+            background: var(--brand-primary);
+            color: #ffffff;
+            box-shadow: var(--shadow-md);
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(8px);
+            transition: opacity var(--transition-fast), transform var(--transition-fast), visibility var(--transition-fast);
+            z-index: 800;
+        }
+
+        .back-to-top.is-visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 767px) {
+            #nina-hosting-page {
+                padding-top: 44px !important;
+                padding-bottom: 44px !important;
+            }
+
+            .nina-title .txtHome {
+                font-size: 15px;
+            }
+
+            .hosting-benefit-strip {
+                grid-template-columns: 1fr;
+                max-width: 420px;
+            }
+
+            .hosting-benefit-item {
+                min-height: 58px;
+            }
+
+            .hosting-benefit-item + .hosting-benefit-item {
+                border-left: 0;
+                border-top: 1px solid var(--border-soft);
+            }
+
+            .nina-tabs-host {
+                width: 100%;
+                overflow-x: auto;
+            }
+
+            .nina-tabs-host .nav-list {
+                max-width: 100%;
+            }
+
+            .nav-list-item {
+                min-width: max-content;
+                padding: 0 15px;
+            }
+
+            .nina-header-hosting {
+                min-height: 230px;
+            }
+
+            .nina-price-hosting {
+                padding-top: 14px !important;
+            }
+
+            .modal-content {
+                align-items: flex-end;
+                padding: 10px;
+            }
+
+            .modal-content .pack {
+                max-height: calc(100vh - 20px);
+                border-radius: 16px 16px 10px 10px;
+            }
+
+            .pack .header {
+                padding: 24px 56px 28px 108px;
+            }
+
+            .pack .header h3 {
+                left: 12px;
+                top: 18px;
+                width: 82px;
+                height: 82px;
+                font-size: 12px;
+            }
+
+            .pack .header h2 {
+                font-size: 17px;
+            }
+
+            .bottom-ft {
+                position: sticky;
+                bottom: 0;
+                background: #fff;
+            }
+
+            .signup-btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
         }
     </style>
 </head>
@@ -297,22 +896,27 @@
                         <p class="txtHome txtHome2">Website của bạn sẽ bảo mật, ổn định và nhanh gấp nhiều lần khi sử
                             dụng hosting tại công ty chúng tôi</p>
                     </div>
+                    <div class="hosting-benefit-strip" aria-label="Lợi ích hosting">
+                        <div class="hosting-benefit-item"><i class="ri-shield-check-line" aria-hidden="true"></i><span>Bảo mật website</span></div>
+                        <div class="hosting-benefit-item"><i class="ri-pulse-line" aria-hidden="true"></i><span>Ổn định hoạt động</span></div>
+                        <div class="hosting-benefit-item"><i class="ri-gift-line" aria-hidden="true"></i><span>Hỗ trợ Backup miễn phí</span></div>
+                    </div>
                     <div class="nina-tabs-host text-center mt-6 mb-8">
                         <div class="nav-list inline-block">
-                            <div class="flex justify-center items-center gap-3">
-                                <div class="nav-list-item capitalize px-6 py-2 transition-all duration-200 cursor-pointer i-cur active"
-                                    data-rel="hosting-vip">Hosting Vip</div>
-                                <div class="nav-list-item capitalize px-6 py-2 transition-all duration-200 cursor-pointer i-cur"
-                                    data-rel="hosting-chuyen-nghiep">Hosting Phổ Thông</div>
-                                <div class="nav-list-item capitalize px-6 py-2 transition-all duration-200 cursor-pointer i-cur"
-                                    data-rel="hosting-ca-nhan">Hosting Cá Nhân</div>
+                            <div class="flex justify-center items-center gap-3" role="tablist" aria-label="Nhóm hosting">
+                                <button type="button" id="tab-hosting-vip" class="nav-list-item capitalize px-6 py-2 transition-all duration-200 cursor-pointer i-cur active"
+                                    data-rel="hosting-vip" role="tab" aria-selected="true" aria-controls="hosting-vip">Hosting Vip</button>
+                                <button type="button" id="tab-hosting-chuyen-nghiep" class="nav-list-item capitalize px-6 py-2 transition-all duration-200 cursor-pointer i-cur"
+                                    data-rel="hosting-chuyen-nghiep" role="tab" aria-selected="false" aria-controls="hosting-chuyen-nghiep" tabindex="-1">Hosting Phổ Thông</button>
+                                <button type="button" id="tab-hosting-ca-nhan" class="nav-list-item capitalize px-6 py-2 transition-all duration-200 cursor-pointer i-cur"
+                                    data-rel="hosting-ca-nhan" role="tab" aria-selected="false" aria-controls="hosting-ca-nhan" tabindex="-1">Hosting Cá Nhân</button>
                             </div>
                         </div>
                     </div>
 
                     <div class="nina-desc mt-6">
                         <!-- Hosting VIP -->
-                        <div class="tabs-content" id="hosting-vip">
+                        <div class="tabs-content" id="hosting-vip" role="tabpanel" aria-labelledby="tab-hosting-vip">
                             <div class="hosting-swiper relative" id="hosting-swiper-1" data-total="6">
                                 <div class="mx-0 md:mx-14 overflow-hidden">
                                     <div class="swiper-container">
@@ -331,7 +935,7 @@
                         </div>
 
                         <!-- Hosting Phổ Thông -->
-                        <div class="tabs-content hidden" id="hosting-chuyen-nghiep">
+                        <div class="tabs-content hidden" id="hosting-chuyen-nghiep" role="tabpanel" aria-labelledby="tab-hosting-chuyen-nghiep" aria-hidden="true">
                             <div class="hosting-swiper relative" id="hosting-swiper-3" data-total="9">
                                 <div class="mx-0 md:mx-14 overflow-hidden">
                                     <div class="swiper-container">
@@ -350,7 +954,7 @@
                         </div>
 
                         <!-- Hosting Cá Nhân -->
-                        <div class="tabs-content hidden" id="hosting-ca-nhan">
+                        <div class="tabs-content hidden" id="hosting-ca-nhan" role="tabpanel" aria-labelledby="tab-hosting-ca-nhan" aria-hidden="true">
                             <div class="hosting-swiper relative" id="hosting-swiper-5" data-total="3">
                                 <div class="mx-0 md:mx-14 overflow-hidden">
                                     <div class="swiper-container">
@@ -434,14 +1038,14 @@
     <script src="assets/js/main.js?v=1755144121"></script>
 
     <!-- Modal for hosting-bonus -->
-    <div id="hosting-bonus-modal" class="modal-overlay" style="display:none;">
+    <div id="hosting-bonus-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="hosting-bonus-dialog-title" style="display:none;">
         <div class="modal-content">
-            <span class="modal-close">&times;</span>
+            <button type="button" class="modal-close" aria-label="Đóng cửa sổ ưu đãi">&times;</button>
             <div id="hosting-bonus-content">
                 <div class="pack">
                     <div class="header">
                         <h3>GÓI <i>10GB</i></h3>
-                        <h2>CHĂM SÓC WEBSITE</h2>
+                        <h2 id="hosting-bonus-dialog-title">CHĂM SÓC WEBSITE</h2>
                     </div>
                     <div class="container-pack">
                         <div class="price" style="display:none;"></div>
@@ -455,6 +1059,9 @@
             </div>
         </div>
     </div>
+    <button type="button" class="back-to-top" aria-label="Quay lên đầu trang">
+        <i class="ri-arrow-up-line" aria-hidden="true"></i>
+    </button>
 
     <script>
         document.addEventListener('DOMContentLoaded', function () {
@@ -558,7 +1165,7 @@
             function makeCard(plan) {
                 const bonusHtml = plan.bonusId != null
                     ? '<div class="hosting-bonus" data-storage="' + plan.storage + '" data-id="' + plan.bonusId + '">'
-                        + '<div><div class="txt"><p>Hỗ trợ chăm</p><p>sóc Website</p></div></div>'
+                        + '<span class="hosting-ribbon-text">Hỗ trợ chăm sóc Website</span>'
                         + '<img src="assets/imgs/ic_qua.png" alt="bonus" class="ringRing"></div>'
                     : '';
                 const cartUrl = getCartUrl(plan);
@@ -585,7 +1192,7 @@
                     + makeRow('Chi phí/năm', plan.yearPrice, true)
                     + '</ul>'
                     + '<div class="nina-readmore mt-5 text-center">'
-                    + '<a class="' + BTN_CLS + '" href="' + cartUrl + '"><span>Đăng ký ngay</span></a>'
+                    + '<a class="' + BTN_CLS + '" href="' + cartUrl + '"><span>Đăng Ký Ngay</span></a>'
                     + '</div></div></div></div></div>';
             }
 
@@ -669,11 +1276,104 @@
 
             function openBonusModal(plan) {
                 if (!renderBonusModal(plan)) return;
+                modal.dataset.lastFocused = '';
+                modal._lastFocusedElement = document.activeElement;
                 modal.style.display = 'block';
+                modal.setAttribute('aria-hidden', 'false');
+                document.body.classList.add('modal-open');
+                requestAnimationFrame(function () {
+                    modal.classList.add('is-open');
+                    if (modalElements.closeButton) modalElements.closeButton.focus();
+                });
             }
 
             function closeBonusModal() {
-                if (modal) modal.style.display = 'none';
+                if (!modal || modal.style.display === 'none') return;
+                modal.classList.remove('is-open');
+                modal.setAttribute('aria-hidden', 'true');
+                document.body.classList.remove('modal-open');
+
+                const restoreFocus = modal._lastFocusedElement;
+                const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                window.setTimeout(function () {
+                    modal.style.display = 'none';
+                    if (restoreFocus && typeof restoreFocus.focus === 'function') restoreFocus.focus();
+                }, reducedMotion ? 0 : 280);
+            }
+
+            function syncTabsFromDom() {
+                const tabs = Array.from(document.querySelectorAll('.nav-list-item[data-rel]'));
+                tabs.forEach(function (tab) {
+                    const panel = document.getElementById(tab.dataset.rel);
+                    const active = tab.classList.contains('active');
+                    tab.setAttribute('aria-selected', active ? 'true' : 'false');
+                    tab.setAttribute('tabindex', active ? '0' : '-1');
+                    if (panel) {
+                        panel.setAttribute('aria-hidden', active ? 'false' : 'true');
+                    }
+                });
+            }
+
+            function initializeTabAccessibility() {
+                const tabList = document.querySelector('[role="tablist"]');
+                if (!tabList) return;
+
+                tabList.addEventListener('keydown', function (event) {
+                    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+                    const tabs = Array.from(tabList.querySelectorAll('[role="tab"]'));
+                    if (!tabs.length) return;
+
+                    const currentIndex = tabs.indexOf(document.activeElement);
+                    let nextIndex = currentIndex;
+                    if (event.key === 'ArrowLeft') nextIndex = (currentIndex - 1 + tabs.length) % tabs.length;
+                    if (event.key === 'ArrowRight') nextIndex = (currentIndex + 1) % tabs.length;
+                    if (event.key === 'Home') nextIndex = 0;
+                    if (event.key === 'End') nextIndex = tabs.length - 1;
+
+                    event.preventDefault();
+                    tabs[nextIndex].focus();
+                    tabs[nextIndex].click();
+                });
+
+                const observer = new MutationObserver(syncTabsFromDom);
+                document.querySelectorAll('.nav-list-item').forEach(function (tab) {
+                    observer.observe(tab, { attributes: true, attributeFilter: ['class'] });
+                });
+                document.querySelectorAll('.tabs-content').forEach(function (panel) {
+                    observer.observe(panel, { attributes: true, attributeFilter: ['class'] });
+                });
+                syncTabsFromDom();
+            }
+
+            function initializeCardAnimations() {
+                const cards = document.querySelectorAll('.hosting-swiper .swiper-slide');
+                if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+                const observer = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (entry) {
+                        if (!entry.isIntersecting) return;
+                        const cardsInWrapper = Array.from(entry.target.parentElement.querySelectorAll('.swiper-slide'));
+                        const index = cardsInWrapper.indexOf(entry.target);
+                        entry.target.style.animationDelay = Math.min(index * 45, 180) + 'ms';
+                        entry.target.classList.add('hosting-card-enter');
+                        observer.unobserve(entry.target);
+                    });
+                }, { threshold: 0.12 });
+
+                cards.forEach(function (card) { observer.observe(card); });
+            }
+
+            function initializeBackToTop() {
+                const button = document.querySelector('.back-to-top');
+                if (!button) return;
+
+                window.addEventListener('scroll', function () {
+                    button.classList.toggle('is-visible', window.scrollY > 480);
+                }, { passive: true });
+
+                button.addEventListener('click', function () {
+                    window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+                });
             }
 
             // Event initialization
@@ -702,13 +1402,35 @@
                 });
 
                 document.addEventListener('keydown', function (event) {
-                    if (event.key === 'Escape' && modal.style.display !== 'none') closeBonusModal();
+                    if (event.key === 'Escape' && modal.getAttribute('aria-hidden') === 'false') {
+                        closeBonusModal();
+                        return;
+                    }
+
+                    if (event.key === 'Tab' && modal.getAttribute('aria-hidden') === 'false') {
+                        const focusable = Array.from(modal.querySelectorAll('button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'))
+                            .filter(function (element) { return element.offsetParent !== null; });
+                        if (!focusable.length) return;
+
+                        const first = focusable[0];
+                        const last = focusable[focusable.length - 1];
+                        if (event.shiftKey && document.activeElement === first) {
+                            event.preventDefault();
+                            last.focus();
+                        } else if (!event.shiftKey && document.activeElement === last) {
+                            event.preventDefault();
+                            first.focus();
+                        }
+                    }
                 });
             }
 
             // Application initialization
             renderHostingPlans();
             initializeEvents();
+            initializeTabAccessibility();
+            initializeCardAnimations();
+            initializeBackToTop();
         });
     </script>
 </body>
