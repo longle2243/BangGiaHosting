@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="vi|en" class="light" dir="ltr">
+<html lang="vi" class="light" dir="ltr">
 
 <head itemscope itemtype="https://schema.org/WebSite">
+    <meta charset="UTF-8">
     <base href="https://nasani.vn/" />
 
     <title>NASANI - THIẾT KẾ WEBSITE CHUYÊN NGHIỆP - CHUẨN SEO</title>
@@ -312,7 +313,7 @@
                     <div class="nina-desc mt-6">
                         <!-- Hosting VIP -->
                         <div class="tabs-content" id="hosting-vip">
-                            <div class="hosting-swiper relative" id="hosting-swiper-1" data-total="7">
+                            <div class="hosting-swiper relative" id="hosting-swiper-1" data-total="6">
                                 <div class="mx-0 md:mx-14 overflow-hidden">
                                     <div class="swiper-container">
                                         <div class="swiper-wrapper" data-group="hosting-vip"></div>
@@ -331,7 +332,7 @@
 
                         <!-- Hosting Phổ Thông -->
                         <div class="tabs-content hidden" id="hosting-chuyen-nghiep">
-                            <div class="hosting-swiper relative" id="hosting-swiper-3" data-total="10">
+                            <div class="hosting-swiper relative" id="hosting-swiper-3" data-total="9">
                                 <div class="mx-0 md:mx-14 overflow-hidden">
                                     <div class="swiper-container">
                                         <div class="swiper-wrapper" data-group="hosting-chuyen-nghiep"></div>
@@ -350,7 +351,7 @@
 
                         <!-- Hosting Cá Nhân -->
                         <div class="tabs-content hidden" id="hosting-ca-nhan">
-                            <div class="hosting-swiper relative" id="hosting-swiper-5" data-total="4">
+                            <div class="hosting-swiper relative" id="hosting-swiper-5" data-total="3">
                                 <div class="mx-0 md:mx-14 overflow-hidden">
                                     <div class="swiper-container">
                                         <div class="swiper-wrapper" data-group="hosting-ca-nhan"></div>
@@ -457,16 +458,23 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', function () {
+            'use strict';
 
-            // ─── DỮ LIỆU CÁC GÓI HOSTING ───────────────────────────────────────────
-            var hostingPlans = {
+            // Configuration and constants
+            const LI_CLS = 'flex items-center justify-between py-3 border-b border-b-[#CCDAEE] text-sm';
+            const BTN_CLS = 'btnGraHome group w-auto capitalize flex items-center justify-center px-8 py-3 rounded-full relative transition-all duration-500';
+            const enhancedPlans = new Set(['20GB', '30GB', '40GB']);
+            const premiumPlans = new Set(['50GB', '60GB', '70GB', '80GB', '90GB', '100GB', '120GB', '150GB', '200GB', '350GB']);
+
+            // Hosting package data
+            const hostingPlans = {
                 'hosting-vip': [
                     { name: '350GB', price: '9.540.000', yearPrice: '114.480.000đ', bonusId: 665, code: '84117275be999ff55a987b9381e01f96', storage: 350, bw: 'KGH', sub: 'KGH', mysql: 350, mail: 'KGH' },
                     { name: '200GB', price: '6.480.000', yearPrice: '77.760.000đ', bonusId: 699, code: 'afd4836712c5e77550897e25711e1d96', storage: 200, bw: 'KGH', sub: 'KGH', mysql: 200, mail: 'KGH' },
                     { name: '150GB', price: '5.400.000', yearPrice: '64.800.000đ', bonusId: 682, code: '08d98638c6fcd194a4b1e6992063e944', storage: 150, bw: 'KGH', sub: 'KGH', mysql: 150, mail: 'KGH' },
                     { name: '120GB', price: '4.428.000', yearPrice: '53.136.000đ', bonusId: 688, code: 'f79921bbae40a577928b76d2fc3edc2a', storage: 120, bw: 'KGH', sub: 'KGH', mysql: 120, mail: 'KGH' },
                     { name: '100GB', price: '3.888.000', yearPrice: '46.656.000đ', bonusId: 685, code: '3328bdf9a4b9504b9398284244fe97c2', storage: 100, bw: 'KGH', sub: 'KGH', mysql: 100, mail: 'KGH' },
-                    { name: '90GB', price: '3.596.400', yearPrice: '43.156.800đ', bonusId: 703, code: 'd6c651ddcd97183b2e40bc464231c962', storage: 90, bw: 'KGH', sub: 'KGH', mysql: 90, mail: 'KGH' },
+                    { name: '90GB', price: '3.596.400', yearPrice: '43.156.800đ', bonusId: 703, code: 'd6c651ddcd97183b2e40bc464231c962', storage: 90, bw: 'KGH', sub: 'KGH', mysql: 90, mail: 'KGH' }
                 ],
                 'hosting-chuyen-nghiep': [
                     { name: '70GB', price: '2.883.600', yearPrice: '34.603.200đ', bonusId: 675, code: '8fecb20817b3847419bb3de39a609afe', storage: 70, bw: 'KGH', sub: 'KGH', mysql: 70, mail: 'KGH' },
@@ -477,83 +485,16 @@
                     { name: '20GB', price: '1.080.000', yearPrice: '12.960.000đ', bonusId: 698, code: '99bcfcd754a98ce89cb86f73acc04645', storage: 20, bw: 'KGH', sub: 'KGH', mysql: 20, mail: 'KGH' },
                     { name: '16GB', price: '907.200', yearPrice: '10.886.400đ', bonusId: 692, code: 'e555ebe0ce426f7f9b2bef0706315e0c', storage: 16, bw: 'KGH', sub: 300, mysql: 16, mail: 'KGH' },
                     { name: '12GB', price: '734.400', yearPrice: '8.812.800đ', bonusId: 687, code: '7f5d04d189dfb634e6a85bb9d9adf21e', storage: 12, bw: 'KGH', sub: 300, mysql: 12, mail: 'KGH' },
-                    { name: '10GB', price: '648.000', yearPrice: '7.776.000đ', bonusId: 684, code: '556f391937dfd4398cbac35e050a2177', storage: 10, bw: 'KGH', sub: 300, mysql: 10, mail: 'KGH' },
+                    { name: '10GB', price: '648.000', yearPrice: '7.776.000đ', bonusId: 684, code: '556f391937dfd4398cbac35e050a2177', storage: 10, bw: 'KGH', sub: 300, mysql: 10, mail: 'KGH' }
                 ],
                 'hosting-ca-nhan': [
                     { name: '7GB', price: '540.000', yearPrice: '6.480.000đ', code: '0d7de1aca9299fe63f3e0041f02638a3', storage: 7, bw: 'KGH', sub: 200, mysql: 7, mail: 'KGH' },
                     { name: '5GB', price: '438.480', yearPrice: '5.261.760đ', code: '192fc044e74dffea144f9ac5dc9f3395', storage: 5, bw: 'KGH', sub: 100, mysql: 5, mail: 'KGH' },
-                    { name: '3GB', price: '301.320', yearPrice: '3.615.840đ', code: '0ff8033cf9437c213ee13937b1c4c455', storage: 3, bw: '70GB', sub: 50, mysql: 3, mail: 120 },
+                    { name: '3GB', price: '301.320', yearPrice: '3.615.840đ', code: '0ff8033cf9437c213ee13937b1c4c455', storage: 3, bw: '70GB', sub: 50, mysql: 3, mail: 120 }
                 ]
             };
 
-            // ─── RENDER CARD ─────────────────────────────────────────────────────────
-            var LI_CLS = 'flex items-center justify-between py-3 border-b border-b-[#CCDAEE] text-sm';
-            var BTN_CLS = 'btnGraHome group w-auto capitalize flex items-center justify-center px-8 py-3 rounded-full relative transition-all duration-500';
-
-            function makeRow(label, val, last) {
-                return '<li class="' + (last ? 'flex items-center justify-between py-2 text-sm' : LI_CLS) + '">'
-                    + '<div class="nina-info-hosting">' + label + (last
-                        ? '<br><div class="nina-info-parameter nina-info-parameter-last font-bold">' + val + '</div></div>'
-                        : '</div><div class="nina-info-parameter">' + val + '</div>')
-                    + '</li>';
-            }
-
-            function makeCard(plan) {
-                var bonusHtml = plan.bonusId
-                    ? '<div class="hosting-bonus" data-storage="' + plan.storage + '" data-id="' + plan.bonusId + '">'
-                    + '<div><div class="txt"><p>Hỗ trợ chăm</p><p>sóc Website</p></div></div>'
-                    + '<img src="assets/imgs/ic_qua.png" alt="bonus" class="ringRing"></div>'
-                    : '';
-                var cartUrl = 'them-vao-gio-hang.html?type=hosting&step=1&code=' + plan.code;
-
-                return '<div class="swiper-slide">'
-                    + '<div class="nina-col-hosting p-[15px]">'
-                    + '<div class="nina-item-hosting nina-item-hosting-home">'
-                    + '<div class="nina-header-hosting relative">'
-                    + '<div class="nina-title-hosting"><div class="wrap"><p>Gói</p><h3>' + plan.name + '</h3></div></div>'
-                    + '<div class="nina-desc-hosting"></div>'
-                    + '<div class="nina-price-hosting pt-3">'
-                    + '<div class="nina-text-price1 text-md">Chỉ từ</div>'
-                    + '<div class="nina-text-price2">' + plan.price + '</div>'
-                    + '<div class="nina-text-price3 text-md">vnđ / tháng</div>'
-                    + '</div>'
-                    + bonusHtml
-                    + '</div>'
-                    + '<div class="nina-body-hosting relative px-4 pt-6 pb-4"><ul>'
-                    + makeRow('Dung lượng', plan.storage)
-                    + makeRow('Băng thông', plan.bw)
-                    + makeRow('Subdomain', plan.sub)
-                    + makeRow('Mysql', plan.mysql)
-                    + makeRow('Địa chỉ Mail', plan.mail)
-                    + makeRow('Backup', 'Miễn phí')
-                    + makeRow('Chi phí/năm', plan.yearPrice, true)
-                    + '</ul>'
-                    + '<div class="nina-readmore mt-5 text-center">'
-                    + '<a class="' + BTN_CLS + '" href="' + cartUrl + '"><span>Đăng ký ngay</span></a>'
-                    + '</div></div></div></div></div>';
-            }
-
-            // Render tất cả các nhóm
-            Object.keys(hostingPlans).forEach(function (group) {
-                var wrapper = document.querySelector('.swiper-wrapper[data-group="' + group + '"]');
-                if (!wrapper) return;
-                wrapper.innerHTML = hostingPlans[group].map(makeCard).join('');
-            });
-
-            // ─── SORT THEO GIÁ ───────────────────────────────────────────────────────
-            document.querySelectorAll('.hosting-swiper .swiper-wrapper').forEach(function (wrapper) {
-                var slides = Array.from(wrapper.querySelectorAll('.swiper-slide'));
-                slides.sort(function (a, b) {
-                    var pa = a.querySelector('.nina-text-price2');
-                    var pb = b.querySelector('.nina-text-price2');
-                    return (pa ? parseInt(pa.textContent.replace(/\D/g, ''), 10) : 0)
-                        - (pb ? parseInt(pb.textContent.replace(/\D/g, ''), 10) : 0);
-                });
-                slides.forEach(function (s) { wrapper.appendChild(s); });
-            });
-
-            // ─── DỮ LIỆU BONUS MODAL ─────────────────────────────────────────────────
-            var hostingBonusData = {
+            const hostingBonusData = {
                 '10GB': { dang_bai: 15, hinh_anh: 2, bai_seo: '1 bài/tháng' },
                 '12GB': { dang_bai: 15, hinh_anh: 2, bai_seo: '1 bài/tháng' },
                 '16GB': { dang_bai: 15, hinh_anh: 2, bai_seo: '1 bài/tháng' },
@@ -572,37 +513,122 @@
                 '350GB': { dang_bai: 50, hinh_anh: 5, bai_seo: '15 bài/tháng', fanpage: '10 bài/tháng', bao_gom_nang_cao: true }
             };
 
-            var enhancedPlans = ['20GB', '30GB', '40GB'];
-            var premiumPlans = ['50GB', '60GB', '70GB', '80GB', '90GB', '100GB', '120GB', '150GB', '200GB', '350GB'];
+            // DOM selectors and cached references
+            const modal = document.getElementById('hosting-bonus-modal');
+            const modalElements = modal ? {
+                closeButton: modal.querySelector('.modal-close'),
+                title: modal.querySelector('.pack .header h3'),
+                subtitle: modal.querySelector('.pack .header h2'),
+                price: modal.querySelector('.container-pack .price'),
+                list: modal.querySelector('.features-list'),
+                signupButton: modal.querySelector('.signup-btn')
+            } : null;
 
-            var modal = document.getElementById('hosting-bonus-modal');
-            var closeBtn = modal.querySelector('.modal-close');
-            var elTitle = modal.querySelector('.pack .header h3');
-            var elSubtitle = modal.querySelector('.pack .header h2');
-            var elPrice = modal.querySelector('.container-pack .price');
-            var elList = modal.querySelector('.features-list');
-            var elSignupBtn = modal.querySelector('.signup-btn');
+            const planByBonusId = new Map();
+            Object.values(hostingPlans).forEach(function (plans) {
+                plans.forEach(function (plan) {
+                    if (plan.bonusId != null) planByBonusId.set(String(plan.bonusId), plan);
+                });
+            });
 
+            // Utility functions
+            function parsePrice(price) {
+                return parseInt(String(price).replace(/\D/g, ''), 10) || 0;
+            }
+
+            function getCartUrl(plan) {
+                return 'them-vao-gio-hang.html?type=hosting&step=1&code=' + plan.code;
+            }
+
+            // Hosting rendering
+            function makeRow(label, value, isLast) {
+                if (isLast) {
+                    return '<li class="flex items-center justify-between py-2 text-sm">'
+                        + '<div class="nina-info-hosting">' + label
+                        + '<br><div class="nina-info-parameter nina-info-parameter-last font-bold">' + value + '</div></div>'
+                        + '</li>';
+                }
+
+                return '<li class="' + LI_CLS + '">'
+                    + '<div class="nina-info-hosting">' + label + '</div>'
+                    + '<div class="nina-info-parameter">' + value + '</div>'
+                    + '</li>';
+            }
+
+            function makeCard(plan) {
+                const bonusHtml = plan.bonusId != null
+                    ? '<div class="hosting-bonus" data-storage="' + plan.storage + '" data-id="' + plan.bonusId + '">'
+                        + '<div><div class="txt"><p>Hỗ trợ chăm</p><p>sóc Website</p></div></div>'
+                        + '<img src="assets/imgs/ic_qua.png" alt="bonus" class="ringRing"></div>'
+                    : '';
+                const cartUrl = getCartUrl(plan);
+
+                return '<div class="swiper-slide">'
+                    + '<div class="nina-col-hosting p-[15px]">'
+                    + '<div class="nina-item-hosting nina-item-hosting-home">'
+                    + '<div class="nina-header-hosting relative">'
+                    + '<div class="nina-title-hosting"><div class="wrap"><p>Gói</p><h3>' + plan.name + '</h3></div></div>'
+                    + '<div class="nina-desc-hosting"></div>'
+                    + '<div class="nina-price-hosting pt-3">'
+                    + '<div class="nina-text-price1 text-md">Chỉ từ</div>'
+                    + '<div class="nina-text-price2">' + plan.price + '</div>'
+                    + '<div class="nina-text-price3 text-md">vnđ / tháng</div>'
+                    + '</div>' + bonusHtml
+                    + '</div>'
+                    + '<div class="nina-body-hosting relative px-4 pt-6 pb-4"><ul>'
+                    + makeRow('Dung lượng', plan.storage)
+                    + makeRow('Băng thông', plan.bw)
+                    + makeRow('Subdomain', plan.sub != null ? plan.sub : 'KGH')
+                    + makeRow('Mysql', plan.mysql)
+                    + makeRow('Địa chỉ Mail', plan.mail)
+                    + makeRow('Backup', 'Miễn phí')
+                    + makeRow('Chi phí/năm', plan.yearPrice, true)
+                    + '</ul>'
+                    + '<div class="nina-readmore mt-5 text-center">'
+                    + '<a class="' + BTN_CLS + '" href="' + cartUrl + '"><span>Đăng ký ngay</span></a>'
+                    + '</div></div></div></div></div>';
+            }
+
+            function sortPlansByPrice(plans) {
+                return plans.slice().sort(function (first, second) {
+                    return parsePrice(first.price) - parsePrice(second.price);
+                });
+            }
+
+            function renderHostingPlans() {
+                Object.keys(hostingPlans).forEach(function (group) {
+                    const wrapper = document.querySelector('.swiper-wrapper[data-group="' + group + '"]');
+                    if (!wrapper) return;
+
+                    const fragment = document.createDocumentFragment();
+                    const template = document.createElement('template');
+                    template.innerHTML = sortPlansByPrice(hostingPlans[group]).map(makeCard).join('');
+                    fragment.appendChild(template.content);
+                    wrapper.replaceChildren(fragment);
+                });
+            }
+
+            // Modal controller
             function feat(text, note) {
                 return '<li><span class="icon">✔</span><div class="text">' + text
                     + (note ? ' <div class="notes">(' + note + ')</div>' : '') + '</div></li>';
             }
 
-            function renderBonusModal(card) {
-                var hostingCard = card.closest('.nina-item-hosting');
-                var planName = hostingCard.querySelector('.nina-title-hosting h3').textContent.trim();
-                var price2 = hostingCard.querySelector('.nina-text-price2');
-                var price3 = hostingCard.querySelector('.nina-text-price3');
-                var data = hostingBonusData[planName];
-                var href = (hostingCard.querySelector('.nina-readmore a') || {}).href || '#';
+            function renderBonusModal(plan) {
+                if (!modal || !modalElements || !plan) return false;
 
-                if (!data) { console.warn('Không tìm thấy bonus cho gói:', planName); return; }
+                const data = hostingBonusData[plan.name];
+                if (!data) {
+                    console.warn('Không tìm thấy bonus cho gói:', plan.name);
+                    return false;
+                }
 
-                elTitle.innerHTML = 'GÓI <i>' + planName + '</i>';
-                elSubtitle.textContent = 'CHĂM SÓC WEBSITE';
-                elPrice.textContent = price2 ? 'Chỉ từ ' + price2.textContent.trim() + ' ' + (price3 ? price3.textContent.trim() : '') : 'Thông tin giá chưa có';
+                const planName = plan.name;
+                modalElements.title.innerHTML = 'GÓI <i>' + planName + '</i>';
+                modalElements.subtitle.textContent = 'CHĂM SÓC WEBSITE';
+                modalElements.price.textContent = 'Chỉ từ ' + plan.price + ' vnđ / tháng';
 
-                var html = ''
+                let html = ''
                     + feat('Hỗ trợ đăng sản phẩm/bài viết lên website (khách hàng cung cấp nội dung, thông tin , hình ảnh…)', 'Tối đa ' + data.dang_bai + ' bài')
                     + feat('Hỗ trợ cập nhật đầy đủ thông tin công ty trên website : Tên cty , địa chỉ , sđt , email…')
                     + feat('Thiết kế HÌNH ẢNH chuyên nghiệp , cập nhật vào các vị trí quan trọng trên web (slideshow, banner , popup…)', 'Tối đa ' + data.hinh_anh + ' hình')
@@ -615,7 +641,7 @@
 
                 if (data.fanpage) html += feat('Quản lý nội dung Fanpage / Mạng xã hội', data.fanpage);
 
-                if (enhancedPlans.includes(planName) || premiumPlans.includes(planName)) {
+                if (enhancedPlans.has(planName) || premiumPlans.has(planName)) {
                     html += feat('Kiểm tra và đánh giá SEO On-Page của website')
                         + feat('Hỗ trợ tối ưu và điều chỉnh website đáp ứng SEO tốt nhất', '2 tháng sau bàn giao')
                         + feat('Kiểm tra và đánh giá hiệu suất tìm kiếm trên Google Search Console', '2 tháng sau bàn giao')
@@ -626,7 +652,7 @@
                         + feat('Hỗ trợ tạo Fanpage Facebook');
                 }
 
-                if (premiumPlans.includes(planName)) {
+                if (premiumPlans.has(planName)) {
                     html += feat('Viết tạo bài đăng trên Fanpage (có hình ảnh)', '2 bài/tháng')
                         + feat('Hỗ trợ đăng ký DMCA');
                 }
@@ -635,23 +661,54 @@
                     html += feat('Bao gồm gói chăm sóc nâng cao với phân tích nội dung, tối ưu tốc độ và bảo mật');
                 }
 
-                elList.innerHTML = html;
-                elSignupBtn.setAttribute('href', href);
-                elSignupBtn.textContent = 'ĐĂNG KÝ GÓI HOSTING ' + planName + ' NGAY';
+                modalElements.list.innerHTML = html;
+                modalElements.signupButton.setAttribute('href', getCartUrl(plan));
+                modalElements.signupButton.textContent = 'ĐĂNG KÝ GÓI HOSTING ' + planName + ' NGAY';
+                return true;
             }
 
-            // ─── EVENT HANDLERS ───────────────────────────────────────────────────────
-            closeBtn.addEventListener('click', function (e) { e.stopPropagation(); modal.style.display = 'none'; });
-            modal.addEventListener('click', function () { modal.style.display = 'none'; });
-
-            document.addEventListener('click', function (e) {
-                var bonus = e.target.closest('.hosting-bonus');
-                if (!bonus) return;
-                e.preventDefault();
-                e.stopPropagation();
-                renderBonusModal(bonus);
+            function openBonusModal(plan) {
+                if (!renderBonusModal(plan)) return;
                 modal.style.display = 'block';
-            });
+            }
+
+            function closeBonusModal() {
+                if (modal) modal.style.display = 'none';
+            }
+
+            // Event initialization
+            function initializeEvents() {
+                document.addEventListener('click', function (event) {
+                    const bonus = event.target.closest('.hosting-bonus');
+                    if (!bonus) return;
+
+                    event.preventDefault();
+                    event.stopPropagation();
+                    const plan = planByBonusId.get(String(bonus.dataset.id));
+                    if (plan) openBonusModal(plan);
+                });
+
+                if (!modal || !modalElements) return;
+
+                modalElements.closeButton.addEventListener('click', function (event) {
+                    event.stopPropagation();
+                    closeBonusModal();
+                });
+
+                modal.addEventListener('click', function (event) {
+                    if (event.target === modal || event.target.classList.contains('modal-content')) {
+                        closeBonusModal();
+                    }
+                });
+
+                document.addEventListener('keydown', function (event) {
+                    if (event.key === 'Escape' && modal.style.display !== 'none') closeBonusModal();
+                });
+            }
+
+            // Application initialization
+            renderHostingPlans();
+            initializeEvents();
         });
     </script>
 </body>
